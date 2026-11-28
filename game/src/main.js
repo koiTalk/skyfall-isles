@@ -9,8 +9,12 @@
 //   render.js  createRenderer(canvas, game) -> { draw(dt), toWorldX, toWorldY }
 
 import {
-  GAME, VIEW, TUNING, STATES, SOUND, PALETTE, HOTBAR, blockById, B,
+  GAME, VIEW, TUNING, STATES, SOUND, HOTBAR, blockById, B,
 } from './config.js';
+import { createWorld } from './world.js';
+import { createPlayer } from './player.js';
+import { createInput } from './input.js';
+import { createRenderer } from './render.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d', { alpha: false });
@@ -343,37 +347,6 @@ function update(dt) {
   }
 }
 
-// ---------------------------------------------------------------- cover
-// Drawn only while world/player/renderer modules are still missing.
-function drawCover(message) {
-  const g = ctx.createLinearGradient(0, 0, 0, VIEW.height);
-  g.addColorStop(0, PALETTE.skyZenith);
-  g.addColorStop(0.62, PALETTE.skyMid);
-  g.addColorStop(1, PALETTE.skyLow);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, VIEW.width, VIEW.height);
-
-  ctx.fillStyle = PALETTE.cream;
-  ctx.beginPath();
-  ctx.ellipse(VIEW.width / 2, VIEW.height * 0.72, 210, 26, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = PALETTE.creamShade;
-  ctx.beginPath();
-  ctx.moveTo(VIEW.width / 2 - 210, VIEW.height * 0.72);
-  ctx.lineTo(VIEW.width / 2 + 210, VIEW.height * 0.72);
-  ctx.lineTo(VIEW.width / 2 + 70, VIEW.height * 0.72 + 96);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = PALETTE.ink;
-  ctx.font = 'bold 54px "Trebuchet MS", system-ui, sans-serif';
-  ctx.fillText(GAME.title, VIEW.width / 2, VIEW.height * 0.36);
-  ctx.font = '15px "Trebuchet MS", system-ui, sans-serif';
-  ctx.fillText(message, VIEW.width / 2, VIEW.height * 0.5);
-  ctx.textAlign = 'start';
-}
-
 // ---------------------------------------------------------------- loop
 let last = performance.now();
 let acc = 0;
@@ -382,45 +355,30 @@ function frame(now) {
   const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
 
-  if (game.ready) {
-    acc += dt;
-    let steps = 0;
-    while (acc >= STEP && steps < MAX_STEPS) {
-      update(STEP);
-      acc -= STEP;
-      steps += 1;
-    }
-    game.renderer.draw(dt);
-  } else {
-    drawCover('gathering the islands...');
+  acc += dt;
+  let steps = 0;
+  while (acc >= STEP && steps < MAX_STEPS) {
+    update(STEP);
+    acc -= STEP;
+    steps += 1;
   }
+  game.renderer.draw(dt);
   requestAnimationFrame(frame);
 }
 
 // ---------------------------------------------------------------- boot
-(async function boot() {
-  try {
-    const [worldMod, playerMod, inputMod, renderMod] = await Promise.all([
-      import('./world.js'),
-      import('./player.js'),
-      import('./input.js'),
-      import('./render.js'),
-    ]);
-    game.world = worldMod.createWorld(GAME.seed);
-    game.player = playerMod.createPlayer(game.world);
-    game.input = inputMod.createInput(canvas);
-    game.renderer = renderMod.createRenderer(canvas, game);
-    game.hotbar = 0;
-    game.player.spawn();
-    game.camera.x = game.player.x - VIEW.width / 2;
-    game.camera.y = game.player.y - VIEW.height / 2;
-    clampCamera();
-    game.ready = true;
-  } catch (err) {
-    console.warn('[skyfall] waiting for modules:', err && err.message);
-    drawCover('gathering the islands...');
-  }
-})().finally(() => requestAnimationFrame(frame));
+game.world = createWorld(GAME.seed);
+game.player = createPlayer(game.world);
+game.input = createInput(canvas);
+game.renderer = createRenderer(canvas, game);
+game.hotbar = 0;
+game.player.spawn();
+game.camera.x = game.player.x - VIEW.width / 2;
+game.camera.y = game.player.y - VIEW.height / 2;
+clampCamera();
+game.ready = true;
+
+requestAnimationFrame(frame);
 
 // small hook for the screenshot harness in shots.js
 window.skyfall = { game, resetRun, finish, STATES };

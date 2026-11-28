@@ -1,11 +1,12 @@
 {
   "game": "Skyfall Isles",
+  "directory": "screenshots",
   "canvas": { "width": 960, "height": 576 },
   "generatedBy": "game/src/shots.js",
   "note": "Each JPEG is a real render captured with canvas.toDataURL from the running game, one frame after shots.apply(scene).",
   "shots": [
     {
-      "file": "screenshots/1-title.jpg",
+      "file": "1-title.jpg",
       "scene": "title",
       "label": "Title screen",
       "caption": "Skyfall Isles title card over the home island, with the controls card and the start prompt.",
@@ -13,7 +14,7 @@
       "hud": null
     },
     {
-      "file": "screenshots/2-bridge.jpg",
+      "file": "2-bridge.jpg",
       "scene": "bridge",
       "label": "Building out mid-bridge",
       "caption": "A Cloudstone plank reaching past the safe line toward an outcrop; two Glowcrystals in the pack and the HUD live.",
@@ -29,7 +30,7 @@
       }
     },
     {
-      "file": "screenshots/3-crack.jpg",
+      "file": "3-crack.jpg",
       "scene": "crack",
       "label": "The edge is cracking",
       "caption": "Stress has cracked the bridge tip; the island integrity bar is nearly empty and one life is left.",
@@ -45,7 +46,7 @@
       }
     },
     {
-      "file": "screenshots/4-win.jpg",
+      "file": "4-win.jpg",
       "scene": "win",
       "label": "Island held",
       "caption": "Six Glowcrystals banked: the end screen with the final score and run summary.",
