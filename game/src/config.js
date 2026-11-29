@@ -141,10 +141,10 @@ export const TUNING = {
   // the crumbling edge
   safeRadius: 13.5,      // tiles from the centre column
   maxStress: 100,
-  stressPerWeight: 1.8,
+  stressPerWeight: 5,       // a plain stone block on the line is a fifth of a crack
   stressPerWeightFar: 0.25, // extra per tile of overshoot
   stressDecay: 2.2,         // per second while nothing new lands out there
-  crackStress: 55,
+  crackStress: 40,          // ~8-10 blocks on the line: the starter kit can reach one
   crackMs: 2400,
   collapseMs: 1500,
   collapseRadius: 1.9,

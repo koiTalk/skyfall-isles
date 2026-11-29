@@ -52,11 +52,17 @@ export function createPlayer(world) {
     return pack[id] || 0;
   }
 
+  // A cell the body only grazes is fair to build in: standing on a rim puts the feet line
+  // exactly on the block below, and a strict test there refuses the one cell you want to
+  // place into. The inset makes that boundary cell buildable, so edge bridging is not a
+  // coin flip between two float positions of the same pose.
+  const BODY_INSET = 2; // px
+
   function occupies(col, row) {
-    return player.x + HALF_W > col * TILE
-      && player.x - HALF_W < (col + 1) * TILE
-      && player.y + HALF_H > row * TILE
-      && player.y - HALF_H < (row + 1) * TILE;
+    return player.x + HALF_W - BODY_INSET > col * TILE
+      && player.x - HALF_W + BODY_INSET < (col + 1) * TILE
+      && player.y + HALF_H - BODY_INSET > row * TILE
+      && player.y - HALF_H + BODY_INSET < (row + 1) * TILE;
   }
 
   function blockedAt(level, x, y) {

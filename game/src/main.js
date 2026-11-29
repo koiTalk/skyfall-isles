@@ -214,18 +214,41 @@ function mineStep(dt) {
   if (block.valuable) toast('Glowcrystal in your pack — walk it home');
 }
 
+// A cell the player's own body fills cannot take a block, so nudge the target one cell
+// away from the body along the cursor's direction: reaching off a rim should not need a
+// second, luckier click to find a legal cell.
+function nudgeCell(cell, player, world) {
+  const px = player.x / 24;
+  const py = player.y / 24;
+  const dx = cell.col + 0.5 - px;
+  const dy = cell.row + 0.5 - py;
+  const sx = dx >= 0 ? 1 : -1;
+  const sy = dy >= 0 ? 1 : -1;
+  const order = Math.abs(dx) >= Math.abs(dy)
+    ? [[sx, 0], [0, sy], [-sx, 0], [0, -sy]]
+    : [[0, sy], [sx, 0], [0, -sy], [-sx, 0]];
+  for (const [dc, dr] of order) {
+    const col = cell.col + dc;
+    const row = cell.row + dr;
+    if (Math.hypot(col + 0.5 - px, row + 0.5 - py) > TUNING.reach) continue;
+    if (world.canPlace(col, row) && !player.occupies(col, row)) return { col, row };
+  }
+  return null;
+}
+
 function placeStep(dt) {
   const { world, player, input } = game;
   if (game.placeCd > 0) game.placeCd -= dt;
   if (!input.hold('place') || game.placeCd > 0) return;
-  const cell = cursorCell();
+  let cell = cursorCell();
   if (!cell) return;
   const block = HOTBAR[game.hotbar];
   if (!block || !player.take(block.id)) {
     game.placeCd = 0.25;
     return;
   }
-  if (!world.canPlace(cell.col, cell.row) || player.occupies(cell.col, cell.row)) {
+  if (player.occupies(cell.col, cell.row)) cell = nudgeCell(cell, player, world);
+  if (!cell || !world.canPlace(cell.col, cell.row) || player.occupies(cell.col, cell.row)) {
     player.give(block.id);
     game.placeCd = 0.25;
     return;
