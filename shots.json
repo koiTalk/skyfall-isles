@@ -1,0 +1,63 @@
+{
+  "game": "Skyfall Isles",
+  "directory": "screenshots",
+  "canvas": { "width": 960, "height": 576 },
+  "generatedBy": "game/src/shots.js",
+  "note": "Each JPEG is a real render captured with canvas.toDataURL from the running game, one frame after shots.apply(scene).",
+  "shots": [
+    {
+      "file": "1-title.jpg",
+      "scene": "title",
+      "label": "Title screen",
+      "caption": "Skyfall Isles title card over the home island, with the controls card and the start prompt.",
+      "state": "title",
+      "hud": null
+    },
+    {
+      "file": "2-bridge.jpg",
+      "scene": "bridge",
+      "label": "Building out mid-bridge",
+      "caption": "A Cloudstone plank reaching past the safe line toward an outcrop; two Glowcrystals in the pack and the HUD live.",
+      "state": "play",
+      "hud": {
+        "score": 994,
+        "distance": "23 m",
+        "blocks": 12,
+        "crystals": "2/6",
+        "lives": 3,
+        "islandIntegrity": 83,
+        "clock": "06:52"
+      }
+    },
+    {
+      "file": "3-crack.jpg",
+      "scene": "crack",
+      "label": "The edge is cracking",
+      "caption": "Stress has cracked the bridge tip; the island integrity bar is nearly empty and one life is left.",
+      "state": "play",
+      "hud": {
+        "score": 512,
+        "distance": "26 m",
+        "blocks": 3,
+        "crystals": "0/6",
+        "lives": 1,
+        "islandIntegrity": 16,
+        "clock": "06:59"
+      }
+    },
+    {
+      "file": "4-win.jpg",
+      "scene": "win",
+      "label": "Island held",
+      "caption": "Six Glowcrystals banked: the end screen with the final score and run summary.",
+      "state": "win",
+      "hud": {
+        "score": 1594,
+        "crystals": "6/6",
+        "distance": "19 m",
+        "blocksPlaced": 5,
+        "clock": "07:21"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skyfall Isles</title>
+<!-- inline favicon: the page never makes a network request -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239ed7ef'/%3E%3Crect x='2' y='8' width='12' height='5' fill='%23f6efdd'/%3E%3Crect x='4' y='6' width='8' height='2' fill='%238fcfe8'/%3E%3Crect x='11' y='10' width='2' height='2' fill='%23e8792e'/%3E%3C/svg%3E" />
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 90% at 50% 0%, #9ed7ef 0%, #dcf1fa 58%, #eef8fc 100%);
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    color: #2b3a45;
+  }
+  #frame {
+    width: min(96vw, calc(96vh * (960 / 576)));
+    aspect-ratio: 960 / 576;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #9ed7ef;
+    box-shadow: 0 0 0 2px rgba(246, 239, 221, 0.55), 0 18px 44px rgba(38, 55, 78, 0.28);
+  }
+  #game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    cursor: crosshair;
+    touch-action: none;
+  }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <canvas id="game" width="960" height="576" tabindex="0"
+            aria-label="Skyfall Isles game canvas"></canvas>
+    <noscript>Skyfall Isles needs JavaScript enabled.</noscript>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
